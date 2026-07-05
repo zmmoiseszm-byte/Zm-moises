@@ -1,0 +1,25 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local RunService = game:GetService("RunService")
+
+local button = script.Parent
+local noclipEnabled = false
+
+-- Función de Noclip
+RunService.Stepped:Connect(function()
+	if noclipEnabled then
+		if character then
+			for _, part in pairs(character:GetDescendants()) do
+				if part:IsA("BasePart") then
+					part.CanCollide = false
+				end
+			end
+		end
+	end
+end)
+
+-- Cambiar estado al presionar el botón
+button.MouseButton1Click:Connect(function()
+	noclipEnabled = not noclipEnabled
+	button.BackgroundColor3 = noclipEnabled and Color3.fromRGB(255, 0, 0) or Color3.fromRGB(0, 0, 0) -- Cambia a rojo al activar, negro al desactivar
+end)
